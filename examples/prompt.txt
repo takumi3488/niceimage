@@ -1,0 +1,11 @@
+Minimal graphic poster. Mount Fuji at sunset, 960x480. Use exactly these nine separate elements in order:
+1. Background rect width 960 height 480 fill #122937.
+2. Orange sun circle cx 726 cy 223 r 158 fill #FF6438.
+3. Mountain path d="M391 386 L684 149 L977 386 Z" fill="#348F8E".
+4. Shadow path d="M684 149 L977 386 L617 386 Z" fill="#175664".
+5. Snow path d="M586 228 L684 149 L782 228 L722 211 L688 246 L649 209 Z" fill="#FFF2CF".
+6. Ocean rect x 0 y 370 width 960 height 110 fill #0A1B28.
+7. Reflection path d="M548 385 H875 M593 401 H792 M641 417 H828 M660 433 H729" fill="none" stroke="#FF995D" stroke-width="5".
+8. Plain text <text x="63" y="220" font-size="144" fill="#FFF2CF">nimg</text>.
+9. Plain text <text x="72" y="304" font-size="39" fill="#FF995D">Draw with words</text>.
+Use only these nine elements, no title or tspan.

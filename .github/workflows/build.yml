@@ -1,0 +1,68 @@
+name: Native builds
+
+on:
+  workflow_call:
+    secrets:
+      APPLE_CERTIFICATE_BASE64:
+        required: false
+      APPLE_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_SIGNING_IDENTITY:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            target: linux-x86_64
+          - os: ubuntu-24.04-arm
+            target: linux-arm64
+          - os: macos-latest
+            target: darwin-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Ensure OpenSSL 3 is available
+        if: runner.os == 'macOS'
+        run: brew list --versions openssl@3 || brew install openssl@3
+      - uses: jiro4989/setup-nim-action@ffdfa74c59695df1548c2048caf44dc1c60220a3 # v2
+        with:
+          nim-version: "2.4.4"
+          parent-nim-install-directory: ${{ runner.temp }}
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and inspect release binary
+        run: sh scripts/build-release.sh "${{ matrix.target }}"
+      - name: Test release binary
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            ssl="$(brew --prefix openssl@3)"
+            export DYLD_LIBRARY_PATH="$ssl/lib"
+          fi
+          nimble test -y
+      - name: Apply Developer ID signature when configured
+        if: runner.os == 'macOS' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: sh scripts/sign-macos.sh
+      - name: Package nimg
+        run: tar -czf nimg-${{ matrix.target }}.tar.gz nimg
+      - name: Upload release archive
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: nimg-${{ matrix.target }}
+          path: nimg-${{ matrix.target }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0

@@ -1,48 +1,41 @@
-name: PR Auto-merge
+name: CI
 
 on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          bun-version: latest
+          persist-credentials: false
+      - uses: jiro4989/setup-nim-action@ffdfa74c59695df1548c2048caf44dc1c60220a3 # v2
+        with:
+          nim-version: "2.4.4"
+          parent-nim-install-directory: ${{ runner.temp }}
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check package and test the normal source build
+        run: |
+          nimble check
+          nimble build -d:release -y
+          nimble test -y
+      - name: Lint scripts and test the installer offline
+        run: |
+          shellcheck install.sh tests/installer.sh scripts/*.sh
+          dash -n install.sh
+          dash tests/installer.sh
 
-      - name: Install dependencies
-        shell: bash
-        run: bun install --frozen-lockfile
-
-      - name: Check format
-        shell: bash
-        run: bun run fmt
-
-      - name: Run lint
-        shell: bash
-        run: bun run lint
-
-      - name: Typecheck
-        shell: bash
-        run: bun run typecheck
-
-      - name: Run tests
-        shell: bash
-        run: bun test
-
-      - name: Verify published tarball
-        shell: bash
-        run: ./scripts/pack_smoke.sh
+  native:
+    uses: ./.github/workflows/build.yml
 
   automerge:
     runs-on: ubuntu-latest
-    needs: test
+    needs: [test, native]
     if: github.event.pull_request.user.login == 'renovate[bot]'
     permissions:
       contents: write
