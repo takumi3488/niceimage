@@ -1,0 +1,111 @@
+{
+  "version": 2,
+  "packages": {
+    "chroma": {
+      "version": "1.0.0",
+      "vcsRevision": "8bf4a0933ff405f83dc3a176199f528601e5b796",
+      "url": "https://github.com/treeform/chroma",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "76a12834f1b7e211e4232c1e13960accba6bd477"
+      }
+    },
+    "vmath": {
+      "version": "3.0.0",
+      "vcsRevision": "7bd9f6e6b23ca3b751be42f20c8025d320881a00",
+      "url": "https://github.com/treeform/vmath",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "d88141c3844bbb2bb2d6146ebb96e570ca863067"
+      }
+    },
+    "bumpy": {
+      "version": "1.1.3",
+      "vcsRevision": "edc6e19ddbe6b9e46c3384e9a4131d7063a3f610",
+      "url": "https://github.com/treeform/bumpy",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim",
+        "vmath"
+      ],
+      "checksums": {
+        "sha1": "8a55667a7585612b7cefecd9a25ac3e761f03097"
+      }
+    },
+    "flatty": {
+      "version": "0.4.0",
+      "vcsRevision": "c7091b096bcf275f47b666ef74bce73eda187ee3",
+      "url": "https://github.com/treeform/flatty",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "2105eef6c8aa1bd84bf92ace7fbad63c0110c82a"
+      }
+    },
+    "nimsimd": {
+      "version": "1.3.2",
+      "vcsRevision": "3f6b2668ffb0867d0bf786a658b817763e611350",
+      "url": "https://github.com/guzba/nimsimd",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "5202ce48d46eaf593da54e884774cdb2a884e717"
+      }
+    },
+    "crunchy": {
+      "version": "0.1.11",
+      "vcsRevision": "98eb6526982bb8aae8eec6e8781f4539fa19e049",
+      "url": "https://github.com/guzba/crunchy",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim",
+        "nimsimd"
+      ],
+      "checksums": {
+        "sha1": "d34f03fc0f6876dbf53f99601096728ec31f47a3"
+      }
+    },
+    "zippy": {
+      "version": "#head",
+      "vcsRevision": "c625c0cee926c30126493581b237aeb861d8849c",
+      "url": "https://github.com/treeform/zippy",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "7c1b05fc492339d1515d9c9baf3423532141d7f0"
+      }
+    },
+    "pixie": {
+      "version": "#335ef4dc62ec6610c9d4de2384a20864c86b427c",
+      "vcsRevision": "335ef4dc62ec6610c9d4de2384a20864c86b427c",
+      "url": "https://github.com/treeform/pixie",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim",
+        "vmath",
+        "chroma",
+        "zippy",
+        "flatty",
+        "nimsimd",
+        "bumpy",
+        "crunchy"
+      ],
+      "checksums": {
+        "sha1": "712251a9c7c116d14d3ed7deb53e1cf4933a0768"
+      }
+    }
+  },
+  "tasks": {}
+}
