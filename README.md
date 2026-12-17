@@ -46,7 +46,7 @@ curl -fsSL https://raw.githubusercontent.com/takumi3488/niceimage/main/install.s
 The formula installs the same release archives on macOS and Linux.
 
 ```sh
-brew install smartcrabai/tap/niceimage
+brew install takumi3488/tap/niceimage
 ```
 
 ### Manual installation
