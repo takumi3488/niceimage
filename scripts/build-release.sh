@@ -9,6 +9,7 @@ case "$host" in
     Linux-x86_64) target=linux-x86_64 ;;
     Linux-aarch64|Linux-arm64) target=linux-arm64 ;;
     Darwin-arm64) target=darwin-arm64 ;;
+    Darwin-x86_64) target=darwin-x86_64 ;;
     *) echo "Unsupported release host: $host" >&2; exit 1 ;;
 esac
 if [ "${1:-$target}" != "$target" ]; then
@@ -29,7 +30,7 @@ case "$target" in
             --passL:-static --passL:-s --passL:build/ssl/libssl.a \
             --passL:build/ssl/libcrypto.a --passL:-lpthread --passL:-ldl --passL:-lm
         ;;
-    darwin-arm64)
+    darwin-*)
         ssl=$(brew --prefix openssl@3)/lib
         set -- "$@" --passL:"$ssl/libssl.a" --passL:"$ssl/libcrypto.a" \
             --passL:-Wl,-framework,Security,-framework,CoreFoundation --passL:-lz
@@ -45,7 +46,7 @@ case "$target" in
             exit 1
         fi
         ;;
-    darwin-arm64)
+    darwin-*)
         libs=$(otool -L ./nimg)
         printf '%s\n' "$libs" | awk '
             NR > 1 && $1 !~ /^\/(usr\/lib|System\/Library)\// {

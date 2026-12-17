@@ -29,6 +29,13 @@ jobs:
           shellcheck install.sh tests/installer.sh scripts/*.sh
           dash -n install.sh
           dash tests/installer.sh
+      - name: Check the generated Homebrew formula
+        run: |
+          for t in darwin-arm64 darwin-x86_64 linux-arm64 linux-x86_64; do
+            echo "$(printf '%064d' 0)  nimg-$t.tar.gz"
+          done > "$RUNNER_TEMP/SHA256SUMS"
+          sh scripts/homebrew-formula.sh v0.0.0 "$RUNNER_TEMP/SHA256SUMS" > "$RUNNER_TEMP/niceimage.rb"
+          ruby -c "$RUNNER_TEMP/niceimage.rb"
 
   native:
     uses: ./.github/workflows/build.yml

@@ -41,6 +41,14 @@ curl -fsSL https://raw.githubusercontent.com/takumi3488/niceimage/main/install.s
   NIMG_VERSION=v0.2.0 NIMG_INSTALL_DIR="$HOME/bin" sh
 ```
 
+### Homebrew
+
+The formula installs the same release archives on macOS and Linux.
+
+```sh
+brew install smartcrabai/tap/niceimage
+```
+
 ### Manual installation
 
 Download the matching archive and `SHA256SUMS` from the same release.
@@ -50,6 +58,7 @@ Download the matching archive and `SHA256SUMS` from the same release.
 | Linux x86_64 | `nimg-linux-x86_64.tar.gz` |
 | Linux arm64 | `nimg-linux-arm64.tar.gz` |
 | macOS Apple Silicon | `nimg-darwin-arm64.tar.gz` |
+| macOS Intel | `nimg-darwin-x86_64.tar.gz` |
 
 For example, on Linux x86_64, run the following in the download directory.
 On macOS, set `archive=nimg-darwin-arm64.tar.gz` and use `shasum -a 256 -c -`
