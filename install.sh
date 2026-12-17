@@ -49,6 +49,7 @@ main() {
         Linux/x86_64|Linux/amd64) target=linux-x86_64 ;;
         Linux/aarch64|Linux/arm64) target=linux-arm64 ;;
         Darwin/arm64) target=darwin-arm64 ;;
+        Darwin/x86_64) target=darwin-x86_64 ;;
         *) die "No prebuilt nimg binary for $os/$arch." ;;
     esac
 

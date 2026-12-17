@@ -44,6 +44,7 @@ EOF
 tar -czf nimg-linux-x86_64.tar.gz nimg
 cp nimg-linux-x86_64.tar.gz nimg-linux-arm64.tar.gz
 cp nimg-linux-x86_64.tar.gz nimg-darwin-arm64.tar.gz
+cp nimg-linux-x86_64.tar.gz nimg-darwin-x86_64.tar.gz
 if command -v sha256sum >/dev/null; then
     sha256sum nimg-*.tar.gz > good
     ln -s "$(command -v sha256sum)" bin/sha256sum
@@ -104,11 +105,11 @@ export BAD_SIGNATURE=1
 reject "Invalid macOS code signature"
 rm bin/codesign
 reject "codesign is required"
-ARCH=x86_64
+ARCH=i386
 reject "No prebuilt"
 [ ! -s urls ]
 
-OS=Linux
+OS=Linux ARCH=x86_64
 NIMG_VERSION=1/../../other
 reject "Invalid NIMG_VERSION"
 [ ! -s urls ]
